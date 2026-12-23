@@ -1,6 +1,6 @@
 # Результати запусків
 
-Усі числа — з реальних запусків 23.12.2026 на Apple M5 (16 ГБ). Джерела: MLflow (`mlflow.db`, `mlruns/`), `logs/runs/nightly-20261223-105532.json`, `artifacts/monitoring/`. Після нового запуску цей файл, README і розділ «Експерименти й результати» посібника оновлюються разом.
+Усі числа — з реальних запусків 23.12.2026 на Apple M5 (16 ГБ). Джерела: MLflow (`mlflow.db`, `mlruns/`), `logs/runs/nightly-20261223-105532.json`, `artifacts/monitoring/`. Після нового запуску цей файл і README оновлюються разом.
 
 ## Дані
 
@@ -51,7 +51,7 @@ macro-F1 на val (за ним обирає `promote`): baseline 0,769 [0,754; 0
 | cs.RO | 665 | 0,886 | 0,871 | 0,847 |
 | cs.SE | 204 | 0,746 | 0,620 | 0,651 |
 
-Precision і recall по класах — у посібнику (розділ «Експерименти й результати») і в `reports/test_report.json` кожного запуску MLflow.
+Precision і recall по класах — у `reports/test_report.json` кожного запуску MLflow.
 
 ## Висновки
 

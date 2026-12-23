@@ -39,3 +39,11 @@ infra/aws/.terraform/
 infra/aws/*.tfstate*
 infra/aws/terraform.tfvars
 infra/aws/.terraform.lock.hcl
+
+# Personal learning materials: kept only locally, never published
+/.private/
+/docs/guide/
+/docs/JOB_MARKET.md
+/reports/
+/analysis/
+/local.mk

@@ -41,7 +41,6 @@ flowchart LR
 | Оркестрація | `pipeline.py` | Prefect-флоу нічного циклу з ретраями й таймаутами |
 | Нічний запуск | `nightly/guard.py`, `scripts/nightly.sh`, `scripts/schedule.sh`, `deploy/launchd/` | вікно, живлення, температура, сон, ліміт часу, сигнали, launchd |
 | Хмара (опційно) | `infra/aws/` | Terraform: бюджет, S3, ECR, OIDC-роль для CI, App Runner вимкнено |
-| Аналіз вакансій | `analysis/job_market.py`, `reports/job_market/` | частоти вимог у вакансіях Job Radar |
 
 ## Потік однієї ночі
 

@@ -4,7 +4,7 @@ A text classifier that routes new Computer Science paper abstracts to their prim
 
 The model is not the point here. The point is the loop around it, and that every number below comes from a real run.
 
-> Status: learning and portfolio project, private repository. Data: arXiv metadata (CC0) via OAI-PMH. Training hardware: one MacBook (Apple M5, 16 GB), at night only.
+> Status: learning and portfolio project. Data: arXiv metadata (CC0) via OAI-PMH. Training hardware: one MacBook (Apple M5, 16 GB), at night only.
 
 ## What it does
 
@@ -140,7 +140,7 @@ Nightly schedule: `make schedule` installs a LaunchAgent for 01:00; `make unsche
 
 ## Tooling and why
 
-The choices follow an analysis of job postings for AI/ML engineering roles in Czechia; see [docs/JOB_MARKET.md](docs/JOB_MARKET.md) and [docs/TOOLS.md](docs/TOOLS.md).
+The choices follow an analysis of job postings for AI/ML engineering roles in Czechia (December 2026) and the limits of one 16 GB laptop; the rationale for each tool is in [docs/TOOLS.md](docs/TOOLS.md).
 
 | Concern | Tool |
 |---|---|
@@ -163,8 +163,7 @@ tests/              unit + end-to-end tests, fake OAI fixtures
 scripts/            nightly.sh (lock, caffeinate, watchdog), schedule.sh (launchd)
 docker/ deploy/     Dockerfile, Prometheus, Grafana, launchd template
 infra/aws/          optional cloud layer (Terraform), not applied
-analysis/ reports/  job-posting analysis: script and aggregated counts only
-docs/               module docs and the PDF guide (docs/guide/paper-triage-guide.pdf)
+docs/               module docs (in Ukrainian) and results
 ```
 
 ## Limitations
@@ -177,8 +176,7 @@ docs/               module docs and the PDF guide (docs/guide/paper-triage-guide
 
 ## Documentation
 
-- [docs/guide/paper-triage-guide.pdf](docs/guide/paper-triage-guide.pdf): textbook-style guide in Ukrainian covering theory and maths with worked examples, architecture, exercises and common mistakes.
-- [docs/DATA.md](docs/DATA.md), [docs/TRAINING.md](docs/TRAINING.md), [docs/MLOPS.md](docs/MLOPS.md), [docs/CLOUD.md](docs/CLOUD.md), [docs/RESULTS.md](docs/RESULTS.md).
+Module docs, in Ukrainian: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DATA.md](docs/DATA.md), [docs/TRAINING.md](docs/TRAINING.md), [docs/MLOPS.md](docs/MLOPS.md), [docs/TOOLS.md](docs/TOOLS.md), [docs/CLOUD.md](docs/CLOUD.md), [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Data and acknowledgement
 

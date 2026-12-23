@@ -11,7 +11,7 @@ CFG   := $(if $(CONFIG),--config $(CONFIG),)
         docker-build docker-up docker-down schedule unschedule analysis guide clean-smoke
 
 help: ## Show this list
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-18s %s\n", $$1, $$2}'
+	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-18s %s\n", $$1, $$2}'
 
 setup: ## Create .venv with all extras and install the git hooks
 	$(UV) sync --all-extras
@@ -90,11 +90,8 @@ schedule: ## Install the LaunchAgent (every night at 01:00)
 unschedule: ## Remove the LaunchAgent
 	./scripts/schedule.sh --remove
 
-analysis: ## Re-count vacancy requirements: make analysis DB=/path/to/jobradar.db
-	$(UV) run python analysis/job_market.py $(DB) reports/job_market
-
-guide: ## Build the PDF guide (docs/guide/paper-triage-guide.pdf)
-	$(MAKE) -C docs/guide
-
 clean-smoke:
 	rm -rf artifacts/smoke
+
+# Optional local-only targets (not in the repository).
+-include local.mk
