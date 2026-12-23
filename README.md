@@ -38,6 +38,36 @@ flowchart LR
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (in Ukrainian, like the rest of `docs/`).
 
+## How the models work
+
+Both models read the same text, `"<title>. <abstract>"`, and return probabilities for 10 classes. Both are saved as the same bundle (`meta.json` plus the model), so the registry, the API and monitoring do not care which one is inside.
+
+**Baseline: TF-IDF + logistic regression** ([models/baseline.py](src/paper_triage/models/baseline.py)).
+
+```mermaid
+flowchart LR
+  T[title. abstract] --> V[words + bigrams<br/>vocabulary 100,000 terms]
+  V --> X[sublinear TF-IDF<br/>L2-normalised sparse vector]
+  X --> L["softmax regression<br/>W: 10×100,000, L2, balanced class weights"]
+  L --> P[class probabilities]
+```
+
+The champion has 1,000,010 parameters; L-BFGS converged in 177 iterations.
+
+**Transformer: `bge-small-en-v1.5` + LoRA** ([models/transformer.py](src/paper_triage/models/transformer.py)).
+
+```mermaid
+flowchart TB
+  T[title. abstract] --> K[WordPiece tokenizer<br/>truncate to 256 tokens]
+  K --> E[embeddings, 384-d<br/>frozen]
+  E --> B["12 encoder blocks: self-attention + FFN 384→1536→384<br/>frozen weights + LoRA adapters, r=16, on every linear layer"]
+  B --> C["CLS vector → pooler 384×384 + tanh<br/>frozen + LoRA"]
+  C --> H["classifier head 384 → 10<br/>trained fully"]
+  H --> P["softmax → class probabilities"]
+```
+
+1,343,242 of 34,707,092 parameters are trained (3.87%). The training loop uses a class-weighted cross-entropy, AdamW, linear warmup and decay, gradient accumulation (effective batch 32) and gradient clipping. It checkpoints every 200 steps and whenever the night guard asks it to stop, and resumes from the exact batch. `export` merges the adapters into the base weights, so serving runs a plain transformers model in safetensors.
+
 ## Results
 
 All numbers below come from the runs on 23 Dec 2026, recorded in MLflow and in `logs/runs/`. The dataset snapshot `33b9ebc4…` has 78,276 papers created from 1 Sep 2026:
