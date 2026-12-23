@@ -1,0 +1,41 @@
+# Python / tools
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Data, models and runtime state (versioned by manifests and MLflow, not by git)
+data/
+artifacts/
+logs/
+mlruns/
+mlflow.db
+*.db-journal
+.prefect/
+
+# LaTeX build files (the PDF itself is committed)
+docs/guide/build/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+
+# Local machine
+.env
+.DS_Store
+
+# Terraform
+infra/aws/.terraform/
+infra/aws/*.tfstate*
+infra/aws/terraform.tfvars
+infra/aws/.terraform.lock.hcl

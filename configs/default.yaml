@@ -1,0 +1,40 @@
+# Full nightly configuration. Other files in configs/ override parts of it.
+name: default
+mlflow_uri: sqlite:///mlflow.db
+experiment: paper-triage
+models: [baseline, transformer]
+
+ingest:
+  set_spec: cs
+  start_date: "2026-09-01"
+  min_interval_s: 3.5
+
+dataset:
+  top_k_categories: 10
+  min_created: "2026-09-01"
+  val_days: 7
+  test_days: 7
+
+baseline:
+  max_features: 100000
+  ngram_max: 2
+  alpha: 0.25
+
+transformer:
+  pretrained: BAAI/bge-small-en-v1.5
+  max_length: 256
+  batch_size: 16
+  grad_accum: 2
+  epochs: 2
+  lr: 0.0003
+  lora_r: 16
+  lora_target_modules: all-linear
+  max_train_rows: null     # all training papers (~67k: ~30 min per epoch on an M5)
+  max_eval_rows: null
+  checkpoint_every_steps: 200
+  eval_every_steps: 0
+
+nightly:
+  window_start: "00:30"
+  window_end: "07:00"
+  max_minutes: 300

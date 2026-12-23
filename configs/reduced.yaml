@@ -1,0 +1,7 @@
+# Shortened real run (daytime check, ~15 min): all stages, transformer on 20k papers, 1 epoch.
+name: reduced
+transformer:
+  max_train_rows: 20000
+  epochs: 1
+nightly:
+  max_minutes: 60

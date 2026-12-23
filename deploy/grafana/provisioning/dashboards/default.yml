@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: paper-triage
+    folder: Paper Triage
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

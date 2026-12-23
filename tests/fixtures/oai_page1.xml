@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Invented records in the real arXiv OAI-PMH structure (metadataPrefix=arXiv), checked 2026-12-23. -->
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">
+  <responseDate>2026-12-23T09:00:00Z</responseDate>
+  <request verb="ListRecords">https://oaipmh.arxiv.org/oai</request>
+  <ListRecords>
+    <record>
+      <header>
+        <identifier>oai:arXiv.org:2612.00001</identifier>
+        <datestamp>2026-12-20</datestamp>
+        <setSpec>cs:cs:LG</setSpec>
+      </header>
+      <metadata>
+        <arXiv xmlns="http://arxiv.org/OAI/arXiv/">
+          <id>2612.00001</id>
+          <created>2026-12-18</created>
+          <authors><author><keyname>Example</keyname><forenames>Ada</forenames></author></authors>
+          <title>A Toy Study of
+            Gradient Descent</title>
+          <categories>cs.LG stat.ML</categories>
+          <comments>Contact: ada@example.org</comments>
+          <license>http://creativecommons.org/licenses/by/4.0/</license>
+          <abstract>We study gradient descent on toy problems. Write to ada@example.org for code. The method converges quickly on convex losses and we report results on synthetic benchmarks.</abstract>
+        </arXiv>
+      </metadata>
+    </record>
+    <record>
+      <header status="deleted">
+        <identifier>oai:arXiv.org:2612.00002</identifier>
+        <datestamp>2026-12-20</datestamp>
+      </header>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:arXiv.org:2612.00003</identifier>
+        <datestamp>2026-12-21</datestamp>
+        <setSpec>cs:cs:CV</setSpec>
+      </header>
+      <metadata>
+        <arXiv xmlns="http://arxiv.org/OAI/arXiv/">
+          <id>2612.00003</id>
+          <created>2026-12-19</created>
+          <updated>2026-12-21</updated>
+          <authors><author><keyname>Sample</keyname><forenames>Bo</forenames></author></authors>
+          <title>Segmenting Imaginary Images</title>
+          <categories>cs.CV</categories>
+          <abstract>An invented abstract about image segmentation with convolutional networks, data augmentation and a benchmark of pixel accuracy on made-up datasets.</abstract>
+        </arXiv>
+      </metadata>
+    </record>
+    <resumptionToken cursor="0" completeListSize="3">token-page-2</resumptionToken>
+  </ListRecords>
+</OAI-PMH>

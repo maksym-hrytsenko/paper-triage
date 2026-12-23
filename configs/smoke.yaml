@@ -1,0 +1,26 @@
+# Minutes-long end-to-end check of every stage (used by `make smoke` and CI-like runs).
+name: smoke
+mlflow_uri: sqlite:///artifacts/smoke/mlflow.db
+experiment: paper-triage-smoke
+data_dir: artifacts/smoke/data
+artifacts_dir: artifacts/smoke
+ingest:
+  max_pages: 4
+  start_date: "2026-12-15"
+dataset:
+  min_created: "2026-12-01"
+  top_k_categories: 6
+  val_days: 1
+  test_days: 1
+transformer:
+  pretrained: google/bert_uncased_L-2_H-128_A-2
+  max_length: 128
+  batch_size: 16
+  grad_accum: 1
+  epochs: 1
+  max_train_rows: 1600
+  max_eval_rows: 300
+  checkpoint_every_steps: 10
+nightly:
+  max_minutes: 20
+logs_dir: artifacts/smoke/logs

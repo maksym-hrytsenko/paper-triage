@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Invented records in the real arXiv OAI-PMH structure, checked 2026-12-23. -->
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">
+  <responseDate>2026-12-23T09:00:05Z</responseDate>
+  <request verb="ListRecords">https://oaipmh.arxiv.org/oai</request>
+  <ListRecords>
+    <record>
+      <header>
+        <identifier>oai:arXiv.org:2612.00004</identifier>
+        <datestamp>2026-12-22</datestamp>
+      </header>
+      <metadata>
+        <arXiv xmlns="http://arxiv.org/OAI/arXiv/">
+          <id>2612.00004</id>
+          <created>2026-12-22</created>
+          <title>Parsing Pretend Sentences</title>
+          <categories>cs.CL cs.AI</categories>
+          <abstract>A made-up abstract on language models, tokenization and parsing of pretend sentences, evaluated with accuracy and F1 on a synthetic corpus.</abstract>
+        </arXiv>
+      </metadata>
+    </record>
+    <resumptionToken cursor="2" completeListSize="3"></resumptionToken>
+  </ListRecords>
+</OAI-PMH>
