@@ -7,17 +7,17 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
-dist/
-build/
+/dist/
+/build/
 
 # Data, models and runtime state (versioned by manifests and MLflow, not by git)
-data/
-artifacts/
-logs/
-mlruns/
-mlflow.db
+/data/
+/artifacts/
+/logs/
+/mlruns/
+/mlflow.db
 *.db-journal
-.prefect/
+/.prefect/
 
 # LaTeX build files (the PDF itself is committed)
 docs/guide/build/
